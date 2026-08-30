@@ -1,0 +1,8 @@
+# Freebuff tool metadata
+.freebuff/
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
