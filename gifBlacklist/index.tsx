@@ -10,7 +10,7 @@ import { findGroupChildrenByChildId, NavContextMenuPatchCallback } from "@api/Co
 import { definePluginSettings } from "@api/Settings";
 import { Devs } from "@utils/constants";
 import definePlugin, { OptionType } from "@utils/types";
-import { Menu, MessageStore, showToast, Toasts, useState } from "@webpack/common";
+import { Menu, MessageStore, showToast, useState } from "@webpack/common";
 
 const DEFAULT_NSFW_WORDS = [
     "nsfw", "sex", "porn", "hentai", "nude", "naked", "sexy", "lewd",
@@ -234,7 +234,7 @@ function blacklistGif(props: any) {
     }
 
     if (slugsToAdd.length === 0) {
-        showToast("Failed to extract GIF identifier.", Toasts.Type.FAILURE);
+        showToast({ text: "Failed to extract GIF identifier.", variant: "critical" });
         return;
     }
 
@@ -250,13 +250,13 @@ function blacklistGif(props: any) {
     }
 
     if (addedCount === 0) {
-        showToast(`"${slugsToAdd.join(", ")}" already blacklisted.`, Toasts.Type.SUCCESS);
+        showToast({ text: `"${slugsToAdd.join(", ")}" already blacklisted.`, variant: "success" });
         return;
     }
 
     settings.store.customBlacklist = Array.from(listSet).join(", ");
     MessageStore?.emitChange?.();
-    showToast(`Blacklisted: ${slugsToAdd.join(", ")}`, Toasts.Type.SUCCESS);
+    showToast({ text: `Blacklisted: ${slugsToAdd.join(", ")}`, variant: "success" });
 }
 
 function unblacklistGif(url: string) {
@@ -271,7 +271,7 @@ function unblacklistGif(url: string) {
 
     settings.store.customBlacklist = filteredArray.join(", ");
     MessageStore?.emitChange?.();
-    showToast(`Unblacklisted GIF: "${slug}"`, Toasts.Type.SUCCESS);
+    showToast({ text: `Unblacklisted GIF: "${slug}"`, variant: "success" });
 }
 
 export function BlacklistedGifsViewer() {
@@ -305,18 +305,18 @@ export function BlacklistedGifsViewer() {
         if (!trimmed) return;
         const extracted = getSlugFromUrl(trimmed) || trimmed;
         if (keywords.includes(extracted)) {
-            showToast(`"${extracted}" is already blacklisted.`, Toasts.Type.SUCCESS);
+            showToast({ text: `"${extracted}" is already blacklisted.`, variant: "success" });
             return;
         }
 
         updateBlacklist([...keywords, extracted]);
         setInput("");
-        showToast(`Added "${extracted}" to blacklist.`, Toasts.Type.SUCCESS);
+        showToast({ text: `Added "${extracted}" to blacklist.`, variant: "success" });
     };
 
     const handleRemove = (word: string) => {
         updateBlacklist(keywords.filter(w => w !== word));
-        showToast(`Removed "${word}" from blacklist.`, Toasts.Type.SUCCESS);
+        showToast({ text: `Removed "${word}" from blacklist.`, variant: "success" });
     };
 
     return (
